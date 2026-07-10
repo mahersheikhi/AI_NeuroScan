@@ -1,0 +1,362 @@
+
+<style>
+  .ns-wrap { font-family: var(--font-sans); padding: 1rem 0; }
+  .ns-header { display:flex; align-items:center; gap:12px; margin-bottom:1.5rem; padding-bottom:1rem; border-bottom:0.5px solid var(--color-border-tertiary); }
+  .ns-logo { width:40px;height:40px;border-radius:10px;background:#1a2e4a;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0; }
+  .ns-title { font-size:18px;font-weight:500;color:var(--color-text-primary); }
+  .ns-sub { font-size:12px;color:var(--color-text-secondary);margin-top:2px;letter-spacing:.5px; }
+  .ns-pill { margin-left:auto;display:flex;align-items:center;gap:6px;background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:100px;padding:5px 12px;font-size:11px;color:var(--color-text-secondary); }
+  .ns-dot { width:7px;height:7px;border-radius:50%;background:#22c55e;animation:nsblink 2s ease infinite;flex-shrink:0; }
+  @keyframes nsblink{0%,100%{opacity:1}50%{opacity:.3}}
+
+  .ns-grid { display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px; }
+  @media(max-width:600px){.ns-grid{grid-template-columns:1fr;}}
+
+  .ns-card { background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden; }
+  .ns-card-head { padding:10px 14px;border-bottom:0.5px solid var(--color-border-tertiary);display:flex;align-items:center;gap:8px;background:var(--color-background-secondary); }
+  .ns-badge { width:20px;height:20px;border-radius:5px;background:#1d4ed8;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:500;color:#fff;flex-shrink:0; }
+  .ns-card-title { font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:1px; }
+
+  .ns-drop { position:relative;min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px;cursor:pointer;transition:background .2s; }
+  .ns-drop:hover { background:var(--color-background-secondary); }
+  .ns-drop input { position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%; }
+  .ns-drop-icon { width:64px;height:64px;border-radius:50%;border:1.5px dashed var(--color-border-secondary);display:flex;align-items:center;justify-content:center;font-size:24px;transition:border-color .2s; }
+  .ns-drop:hover .ns-drop-icon { border-color:#3b82f6; }
+  .ns-drop-title { font-size:15px;font-weight:500;color:var(--color-text-primary); }
+  .ns-drop-sub { font-size:12px;color:var(--color-text-secondary);text-align:center;line-height:1.6; }
+  .ns-fmts { display:flex;gap:5px;flex-wrap:wrap;justify-content:center; }
+  .ns-fmt { background:var(--color-background-secondary);border:0.5px solid var(--color-border-tertiary);border-radius:4px;padding:2px 7px;font-size:10px;color:var(--color-text-secondary); }
+
+  .ns-preview { min-height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px; }
+  .ns-img-frame { position:relative;width:100%;max-width:240px; }
+  .ns-img-frame img { width:100%;border-radius:8px;display:block; }
+  .ns-scan-line { position:absolute;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,#60a5fa,transparent);opacity:0;top:0; }
+  .ns-scan-line.active { animation:nsweep 2s linear infinite;opacity:.8; }
+  @keyframes nsweep{0%{top:0;opacity:0}10%{opacity:.8}90%{opacity:.8}100%{top:100%;opacity:0}}
+  .ns-fname { font-size:12px;font-weight:500;color:var(--color-text-primary);text-align:center; }
+  .ns-fsize { font-size:11px;color:var(--color-text-secondary);text-align:center;margin-top:2px; }
+
+  .ns-btn { width:100%;padding:10px;background:#1d4ed8;border:none;border-radius:8px;color:#fff;font-size:13px;font-weight:500;cursor:pointer;transition:all .2s;letter-spacing:.3px; }
+  .ns-btn:hover:not(:disabled) { background:#1e40af; }
+  .ns-btn:disabled { opacity:.35;cursor:not-allowed; }
+
+  .ns-apirow { display:flex;gap:8px;align-items:center;padding:0 0 14px; }
+  .ns-apirow label { font-size:12px;color:var(--color-text-secondary);white-space:nowrap; }
+  .ns-apirow input { flex:1;font-size:12px;padding:6px 10px; }
+
+  .ns-results { background:var(--color-background-primary);border:0.5px solid var(--color-border-tertiary);border-radius:var(--border-radius-lg);overflow:hidden; }
+  .ns-results-body { padding:20px; }
+
+  .ns-empty { display:flex;flex-direction:column;align-items:center;gap:10px;padding:40px;color:var(--color-text-secondary);text-align:center; }
+  .ns-empty-icon { font-size:40px;opacity:.2; }
+
+  .ns-loader { display:flex;flex-direction:column;align-items:center;gap:16px;padding:40px; }
+  .ns-spin { font-size:40px;animation:nsspin 2s linear infinite;display:inline-block; }
+  @keyframes nsspin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  .ns-loader-label { font-size:13px;font-weight:500;color:#3b82f6;animation:nsblink 1.4s steps(1) infinite; }
+  .ns-steps { list-style:none;width:100%;max-width:260px;display:flex;flex-direction:column;gap:4px; }
+  .ns-steps li { display:flex;align-items:center;gap:8px;font-size:12px;color:var(--color-text-secondary);padding:5px 10px;border-radius:6px;transition:all .4s; }
+  .ns-steps li.active { color:var(--color-text-primary);background:var(--color-background-secondary); }
+  .ns-steps li.done { color:#16a34a; }
+  .sdot { width:6px;height:6px;border-radius:50%;background:var(--color-border-secondary);flex-shrink:0;transition:background .4s; }
+  .ns-steps li.active .sdot { background:#3b82f6; }
+  .ns-steps li.done .sdot { background:#22c55e; }
+
+  .ns-verdict { display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:10px;border:0.5px solid;margin-bottom:18px;animation:nsrise .4s ease; }
+  @keyframes nsrise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+  .ns-verdict.NO_TUMOR { background:#f0fdf4;border-color:#86efac; }
+  .ns-verdict.TUMOR_DETECTED { background:#fef2f2;border-color:#fca5a5; }
+  .ns-verdict.UNCERTAIN { background:#fffbeb;border-color:#fcd34d; }
+  .ns-verdict.NOT_A_BRAIN_SCAN { background:var(--color-background-secondary);border-color:var(--color-border-tertiary); }
+  .ns-v-icon { font-size:28px;width:48px;height:48px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;background:rgba(0,0,0,.04); }
+  .ns-v-title { font-size:16px;font-weight:500;margin-bottom:5px; }
+  .NO_TUMOR .ns-v-title { color:#15803d; }
+  .TUMOR_DETECTED .ns-v-title { color:#dc2626; }
+  .UNCERTAIN .ns-v-title { color:#b45309; }
+  .NOT_A_BRAIN_SCAN .ns-v-title { color:var(--color-text-secondary); }
+  .ns-v-text { font-size:13px;line-height:1.6;color:var(--color-text-primary); }
+
+  .ns-conf-label { display:flex;justify-content:space-between;margin-bottom:6px;font-size:12px;color:var(--color-text-secondary); }
+  .ns-conf-val { color:#3b82f6;font-weight:500; }
+  .ns-conf-bar { height:5px;background:var(--color-background-secondary);border-radius:3px;overflow:hidden;margin-bottom:18px; }
+  .ns-conf-fill { height:100%;border-radius:3px;background:#3b82f6;width:0;transition:width 1s cubic-bezier(.34,1.56,.64,1); }
+
+  .ns-meta { display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:16px; }
+  .ns-meta-card { background:var(--color-background-secondary);border-radius:8px;padding:12px; }
+  .ns-meta-lbl { font-size:10px;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:1px;margin-bottom:4px; }
+  .ns-meta-val { font-size:13px;font-weight:500;color:var(--color-text-primary); }
+
+  .ns-urg { display:inline-block;padding:2px 8px;border-radius:5px;font-size:11px;font-weight:500; }
+  .u-ROUTINE  { background:#f0fdf4;color:#15803d; }
+  .u-SOON     { background:#eff6ff;color:#1d4ed8; }
+  .u-URGENT   { background:#fffbeb;color:#b45309; }
+  .u-EMERGENCY{ background:#fef2f2;color:#dc2626; }
+
+  .ns-section { background:var(--color-background-secondary);border-radius:8px;padding:14px;margin-bottom:10px;animation:nsrise .4s ease both; }
+  .ns-section h3 { font-size:11px;font-weight:500;color:var(--color-text-secondary);text-transform:uppercase;letter-spacing:1px;margin-bottom:10px; }
+  .ns-section p { font-size:13px;line-height:1.7;color:var(--color-text-primary); }
+  .ns-section ul { list-style:none;display:flex;flex-direction:column;gap:5px; }
+  .ns-section ul li { font-size:13px;line-height:1.6;padding-left:16px;position:relative;color:var(--color-text-primary); }
+  .ns-section ul li::before { content:'→';position:absolute;left:0;color:#3b82f6;font-size:11px;top:2px; }
+
+  .ns-disclaimer { background:#fffbeb;border:0.5px solid #fcd34d;border-radius:8px;padding:12px 14px;font-size:11px;color:#92400e;line-height:1.6;display:flex;gap:8px;align-items:flex-start;margin-top:14px; }
+  .ns-ts { font-size:10px;color:var(--color-text-secondary);margin-top:12px;text-align:right; }
+
+  .ns-error { background:#fef2f2;border:0.5px solid #fca5a5;border-radius:8px;padding:14px;font-size:13px;color:#dc2626;display:flex;gap:10px;align-items:flex-start; }
+</style>
+
+<div class="ns-wrap">
+  <div class="ns-header">
+    <div class="ns-logo">🧠</div>
+    <div>
+      <div class="ns-title">NeuroScan AI</div>
+      <div class="ns-sub">Brain Tumor Detection System</div>
+    </div>
+    <div class="ns-pill">
+      <div class="ns-dot"></div>
+      AI online
+    </div>
+  </div>
+
+  <div class="ns-apirow">
+    <label for="apiKey">Anthropic API Key:</label>
+    <input type="password" id="apiKey" placeholder="sk-ant-..." autocomplete="off">
+  </div>
+
+  <div class="ns-grid">
+    <div class="ns-card">
+      <div class="ns-card-head"><div class="ns-badge">1</div><span class="ns-card-title">Upload Brain Scan</span></div>
+      <div class="ns-drop" id="dropZone">
+        <input type="file" id="fileInput" accept="image/*">
+        <div class="ns-drop-icon">🔬</div>
+        <div class="ns-drop-title">Drop MRI / CT scan here</div>
+        <div class="ns-drop-sub">Click to browse or drag &amp; drop<br>Medical imaging files accepted</div>
+        <div class="ns-fmts">
+          <span class="ns-fmt">JPG</span><span class="ns-fmt">PNG</span>
+          <span class="ns-fmt">WEBP</span><span class="ns-fmt">TIFF</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="ns-card">
+      <div class="ns-card-head"><div class="ns-badge">2</div><span class="ns-card-title">Scan Preview</span></div>
+      <div class="ns-preview">
+        <div id="previewEmpty" style="text-align:center;color:var(--color-text-secondary);">
+          <div style="font-size:40px;opacity:.2;margin-bottom:10px;">🩻</div>
+          <div style="font-size:13px;">No scan loaded</div>
+        </div>
+        <div id="previewContent" style="display:none;flex-direction:column;align-items:center;gap:12px;width:100%;">
+          <div class="ns-img-frame" id="imgFrame">
+            <img id="previewImg" src="" alt="Brain Scan">
+            <div class="ns-scan-line" id="scanLine"></div>
+          </div>
+          <div>
+            <div class="ns-fname" id="fileName">—</div>
+            <div class="ns-fsize" id="fileSize">—</div>
+          </div>
+          <button class="ns-btn" id="analyzeBtn" disabled onclick="runAnalysis()">Analyze Scan</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ns-results">
+    <div class="ns-card-head"><div class="ns-badge">3</div><span class="ns-card-title">Diagnostic Report</span></div>
+    <div class="ns-results-body">
+      <div class="ns-empty" id="emptyResult">
+        <div class="ns-empty-icon">📋</div>
+        <div style="font-size:13px;">Upload a brain scan and click <strong>Analyze Scan</strong> to generate a report.</div>
+      </div>
+      <div class="ns-loader" id="loaderEl" style="display:none;">
+        <div class="ns-spin">🧠</div>
+        <div class="ns-loader-label" id="loaderLabel">Initializing...</div>
+        <ul class="ns-steps" id="stepsList">
+          <li id="s0"><div class="sdot"></div> Encoding image</li>
+          <li id="s1"><div class="sdot"></div> Contacting AI model</li>
+          <li id="s2"><div class="sdot"></div> Running neural analysis</li>
+          <li id="s3"><div class="sdot"></div> Compiling diagnostic report</li>
+        </ul>
+      </div>
+      <div id="reportContent" style="display:none;"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const fileInput = document.getElementById('fileInput');
+  const dropZone = document.getElementById('dropZone');
+  const previewEmpty = document.getElementById('previewEmpty');
+  const previewContent = document.getElementById('previewContent');
+  const previewImg = document.getElementById('previewImg');
+  const fileName = document.getElementById('fileName');
+  const fileSize = document.getElementById('fileSize');
+  const analyzeBtn = document.getElementById('analyzeBtn');
+  const scanLine = document.getElementById('scanLine');
+  const emptyResult = document.getElementById('emptyResult');
+  const loaderEl = document.getElementById('loaderEl');
+  const reportContent = document.getElementById('reportContent');
+
+  let selectedFile = null;
+  let imageB64 = null;
+
+  dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.style.background = 'var(--color-background-secondary)'; });
+  dropZone.addEventListener('dragleave', () => { dropZone.style.background = ''; });
+  dropZone.addEventListener('drop', e => { e.preventDefault(); dropZone.style.background = ''; if(e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]); });
+  fileInput.addEventListener('change', e => { if(e.target.files[0]) loadFile(e.target.files[0]); });
+
+  function loadFile(file) {
+    selectedFile = file;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      const dataUrl = ev.target.result;
+      imageB64 = dataUrl.split(',')[1];
+      previewImg.src = dataUrl;
+      fileName.textContent = file.name;
+      fileSize.textContent = formatBytes(file.size);
+      previewEmpty.style.display = 'none';
+      previewContent.style.display = 'flex';
+      analyzeBtn.disabled = false;
+      showEmpty();
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function formatBytes(b) {
+    if(b < 1024) return b + ' B';
+    if(b < 1048576) return (b/1024).toFixed(1) + ' KB';
+    return (b/1048576).toFixed(1) + ' MB';
+  }
+
+  const STEP_IDS = ['s0','s1','s2','s3'];
+  const STEP_LABELS = ['Encoding image...','Contacting AI model...','Running neural analysis...','Compiling diagnostic report...'];
+  let stepTimer = null, stepIdx = 0;
+
+  function startLoader() {
+    emptyResult.style.display = 'none';
+    reportContent.style.display = 'none';
+    loaderEl.style.display = 'flex';
+    STEP_IDS.forEach(id => document.getElementById(id).className = '');
+    stepIdx = 0;
+    document.getElementById(STEP_IDS[0]).className = 'active';
+    document.getElementById('loaderLabel').textContent = STEP_LABELS[0];
+    stepTimer = setInterval(() => {
+      document.getElementById(STEP_IDS[stepIdx]).className = 'done';
+      stepIdx++;
+      if(stepIdx < STEP_IDS.length) {
+        document.getElementById(STEP_IDS[stepIdx]).className = 'active';
+        document.getElementById('loaderLabel').textContent = STEP_LABELS[stepIdx];
+      }
+    }, 1800);
+    scanLine.classList.add('active');
+    analyzeBtn.disabled = true;
+  }
+
+  function stopLoader() {
+    clearInterval(stepTimer);
+    STEP_IDS.forEach(id => document.getElementById(id).className = 'done');
+    loaderEl.style.display = 'none';
+    scanLine.classList.remove('active');
+    analyzeBtn.disabled = false;
+  }
+
+  function showEmpty() {
+    emptyResult.style.display = 'flex';
+    loaderEl.style.display = 'none';
+    reportContent.style.display = 'none';
+  }
+
+  async function runAnalysis() {
+    const key = document.getElementById('apiKey').value.trim();
+    if(!key) { alert('Please enter your Anthropic API key above.'); return; }
+    if(!imageB64) return;
+    startLoader();
+
+    const SYSTEM = `You are an expert neuroradiologist AI. Analyze the brain scan image and respond ONLY with a valid JSON object (no markdown, no extra text):
+{"verdict":"NO_TUMOR"|"TUMOR_DETECTED"|"UNCERTAIN"|"NOT_A_BRAIN_SCAN","confidence":0-100,"summary":"one sentence","scan_type":"MRI T1/T2/FLAIR/CT/Unknown","brain_region":"region or N/A","tumor_type_suspected":null_or_string,"tumor_characteristics":{"size_estimate":"small/medium/large/N/A","location":"region or N/A","appearance":"description or N/A","mass_effect":"yes/no/possible/N/A"},"key_observations":["obs1","obs2","obs3"],"abnormalities_noted":[],"recommendation":"clinical recommendation","urgency":"ROUTINE"|"SOON"|"URGENT"|"EMERGENCY","image_quality":"GOOD"|"ADEQUATE"|"POOR"}`;
+
+    try {
+      const ext = (selectedFile.type || 'image/jpeg').replace('image/','');
+      const mtype = selectedFile.type || 'image/jpeg';
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: { 'Content-Type':'application/json', 'x-api-key': key, 'anthropic-version':'2023-06-01', 'anthropic-dangerous-direct-browser-access':'true' },
+        body: JSON.stringify({
+          model: 'claude-opus-4-5',
+          max_tokens: 1024,
+          system: SYSTEM,
+          messages: [{ role:'user', content:[
+            { type:'image', source:{ type:'base64', media_type: mtype, data: imageB64 }},
+            { type:'text', text:'Analyze this brain scan and return ONLY the JSON object.' }
+          ]}]
+        })
+      });
+      const data = await res.json();
+      if(!res.ok) throw new Error(data.error?.message || 'API error ' + res.status);
+      let txt = data.content[0].text.trim();
+      if(txt.startsWith('```')) { const lines=txt.split('\n'); txt=lines.slice(1,-1).join('\n'); }
+      const result = JSON.parse(txt);
+      result.analyzed_at = new Date().toLocaleString();
+      stopLoader();
+      renderReport(result);
+    } catch(err) {
+      stopLoader();
+      renderError(err.message);
+    }
+  }
+
+  function verdictMeta(v) {
+    return { NO_TUMOR:{icon:'✅',label:'No Tumor Detected'}, TUMOR_DETECTED:{icon:'⚠️',label:'Tumor Detected'}, UNCERTAIN:{icon:'🔍',label:'Inconclusive — Further Testing Required'}, NOT_A_BRAIN_SCAN:{icon:'❌',label:'Not a Brain Scan'} }[v] || {icon:'❓',label:v};
+  }
+
+  function renderReport(r) {
+    const vm = verdictMeta(r.verdict);
+    const tc = r.tumor_characteristics || {};
+    const tcRows = [
+      tc.size_estimate&&tc.size_estimate!=='N/A'?`<li>Size estimate: <strong>${tc.size_estimate}</strong></li>`:'',
+      tc.location&&tc.location!=='N/A'?`<li>Location: <strong>${tc.location}</strong></li>`:'',
+      tc.appearance&&tc.appearance!=='N/A'?`<li>Appearance: <strong>${tc.appearance}</strong></li>`:'',
+      tc.mass_effect&&tc.mass_effect!=='N/A'?`<li>Mass effect: <strong>${tc.mass_effect}</strong></li>`:'',
+    ].filter(Boolean).join('');
+    const obs = (r.key_observations||[]).map(o=>`<li>${o}</li>`).join('');
+    const abn = (r.abnormalities_noted||[]).map(a=>`<li>${a}</li>`).join('');
+
+    reportContent.style.display = 'block';
+    reportContent.innerHTML = `
+      <div class="ns-verdict ${r.verdict}">
+        <div class="ns-v-icon">${vm.icon}</div>
+        <div>
+          <div class="ns-v-title">${vm.label}</div>
+          <div class="ns-v-text">${r.summary||''}</div>
+        </div>
+      </div>
+      <div class="ns-conf-label"><span>Confidence Level</span><span class="ns-conf-val" id="confVal">0%</span></div>
+      <div class="ns-conf-bar"><div class="ns-conf-fill" id="confFill"></div></div>
+      <div class="ns-meta">
+        <div class="ns-meta-card"><div class="ns-meta-lbl">Scan Type</div><div class="ns-meta-val">${r.scan_type||'Unknown'}</div></div>
+        <div class="ns-meta-card"><div class="ns-meta-lbl">Brain Region</div><div class="ns-meta-val">${r.brain_region||'N/A'}</div></div>
+        ${r.tumor_type_suspected?`<div class="ns-meta-card"><div class="ns-meta-lbl">Suspected Type</div><div class="ns-meta-val">${r.tumor_type_suspected}</div></div>`:''}
+        <div class="ns-meta-card"><div class="ns-meta-lbl">Image Quality</div><div class="ns-meta-val">${r.image_quality||'—'}</div></div>
+        <div class="ns-meta-card"><div class="ns-meta-lbl">Urgency</div><div class="ns-meta-val"><span class="ns-urg u-${r.urgency}">${r.urgency||'ROUTINE'}</span></div></div>
+      </div>
+      ${obs?`<div class="ns-section"><h3>Key Observations</h3><ul>${obs}</ul></div>`:''}
+      ${tcRows?`<div class="ns-section"><h3>Tumor Characteristics</h3><ul>${tcRows}</ul></div>`:''}
+      ${abn?`<div class="ns-section"><h3>Abnormalities Noted</h3><ul>${abn}</ul></div>`:''}
+      <div class="ns-section"><h3>Clinical Recommendation</h3><p>${r.recommendation||'Consult a radiologist.'}</p></div>
+      <div class="ns-disclaimer">
+        <span style="font-size:14px;flex-shrink:0;">⚠️</span>
+        <span><strong>Medical Disclaimer:</strong> This AI analysis is for screening assistance only and does not constitute a medical diagnosis. All findings must be reviewed by a licensed radiologist. Do not make clinical decisions based solely on this report.</span>
+      </div>
+      <div class="ns-ts">Analysis completed: ${r.analyzed_at}</div>
+    `;
+    setTimeout(() => {
+      const pct = Math.min(100, Math.max(0, r.confidence||0));
+      document.getElementById('confFill').style.width = pct + '%';
+      document.getElementById('confVal').textContent = pct + '%';
+    }, 80);
+  }
+
+  function renderError(msg) {
+    reportContent.style.display = 'block';
+    reportContent.innerHTML = `<div class="ns-error"><span style="font-size:18px;flex-shrink:0;">⛔</span><div><strong style="display:block;margin-bottom:4px;">Analysis Failed</strong>${msg}</div></div>`;
+  }
+</script>

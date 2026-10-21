@@ -1,58 +1,117 @@
-# 🧠 NeuroScan AI — Brain Tumor Detection
+<div align="center">
 
-An AI-powered web application that analyzes brain MRI/CT scans and detects 
-potential tumors using Claude Vision API and computer vision techniques.
+# 🧠 NeuroScan AI
 
-![Python](https://img.shields.io/badge/Python-3.10+-blue)
-![Flask](https://img.shields.io/badge/Flask-3.x-green)
-![Anthropic](https://img.shields.io/badge/Claude-Vision%20API-orange)
+### AI-assisted brain MRI / CT analysis with Claude Vision
 
-## Demo
-> Upload a brain MRI or CT scan → get an instant diagnostic report
+Upload a brain scan and get a structured, AI-generated report draft in seconds.
 
-## Features
-- Upload MRI / CT brain scan images (JPG, PNG, WEBP, TIFF)
-- AI analysis powered by Claude claude-sonnet-4-6 Vision model
-- Returns: tumor verdict, confidence score, tumor characteristics,
-  urgency level, and clinical recommendations
-- Auto-retry on API overload with exponential back-off
-- Clean clinical dark-theme UI
+![Python](https://img.shields.io/badge/Python-3.10%2B-3776AB?logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-3.x-000000?logo=flask&logoColor=white)
+![Claude Vision](https://img.shields.io/badge/Claude-Vision%20API-D97757)
+![Status](https://img.shields.io/badge/status-research%20prototype-orange)
+![Not a medical device](https://img.shields.io/badge/medical%20device-no-red)
 
-## Tech Stack
-| Layer    | Technology              |
-|----------|------------------------|
-| Backend  | Python, Flask           |
-| AI Model | Anthropic Claude Vision |
-| Image    | Pillow (PIL)            |
-| Frontend | HTML, CSS, JavaScript   |
+</div>
 
-## Setup & Run
+---
 
-### 1. Clone the repo
-git clone https://github.com/YOUR_USERNAME/neuroscan-ai.git
-cd neuroscan-ai
+> ⚠️ **Research prototype, not a medical device.** NeuroScan AI is for educational and demonstration purposes only. It does not provide a diagnosis or medical advice. Every scan must be reviewed by a qualified radiologist or physician.
 
-### 2. Install dependencies
+## ✨ Overview
+
+NeuroScan AI is a full-stack web application that sends brain MRI/CT images to the **Anthropic Claude Vision API** and turns the response into a clear, structured report draft: tumor verdict, confidence, characteristics, urgency and recommendations. It was built to explore how multimodal LLMs can support clinical image-review workflows, always with a human expert in the loop.
+
+## 🔄 How it works
+
+```
+ Upload scan  ──▶  Flask backend  ──▶  Claude Vision API  ──▶  Structured report
+ (JPG/PNG/…)       validates &         analyzes the image        shown in the
+                   prepares image                                dark clinical UI
+```
+
+1. The user uploads an MRI or CT image in the browser.
+2. The Flask backend validates and prepares the image (Pillow).
+3. The image is analyzed by the Claude Vision model.
+4. The result is returned as a structured report and rendered in the UI.
+
+## 🚀 Features
+
+| | |
+|---|---|
+| 🖼️ **Multiple formats** | JPG, PNG, WEBP and TIFF brain scans |
+| 🤖 **Vision-LLM analysis** | Powered by Claude Sonnet Vision |
+| 📋 **Structured report** | Tumor verdict, confidence score, tumor characteristics, urgency level, clinical recommendations |
+| 🔁 **Resilient API calls** | Automatic retry with exponential back-off when the API is overloaded |
+| 🌙 **Clinical dark UI** | Clean, distraction-free interface |
+
+## 🛠️ Tech stack
+
+| Layer | Technology |
+|---|---|
+| Backend | Python, Flask |
+| AI model | Anthropic Claude Vision API |
+| Image handling | Pillow (PIL) |
+| Frontend | HTML, CSS, JavaScript |
+
+## ⚡ Quick start
+
+**Prerequisites:** Python 3.10+ and an [Anthropic API key](https://console.anthropic.com).
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/mahersheikhi/AI_NeuroScan.git
+cd AI_NeuroScan
+
+# 2. (Optional) create a virtual environment
+python -m venv venv
+source venv/bin/activate        # Windows: venv\Scripts\activate
+
+# 3. Install dependencies
 pip install -r requirements.txt
 
-### 3. Add your API key
+# 4. Add your API key
 cp .env.example .env
-# Edit .env and paste your Anthropic API key
-# Get one at: https://console.anthropic.com
+# open .env and paste your Anthropic API key
 
-### 4. Run
+# 5. Run the app
 python app.py
-# Open http://localhost:5000
+```
 
-## Project Structure
-brainscan/
-├── app.py              # Flask backend + Claude Vision API
-├── templates/
-│   └── index.html      # Frontend UI
-├── requirements.txt
-├── .env.example
+Then open **http://localhost:5000** in your browser and upload a scan.
+
+## 📁 Project structure
+
+```
+AI_NeuroScan/
+├── app.py                                # Flask backend + Claude Vision API calls
+├── templates/                            # HTML templates for the web UI
+├── neuroscan_brain_tumor_detector.html   # Standalone frontend version
+├── requirements.txt                      # Python dependencies
+├── .env.example                          # Template for your API key
 └── README.md
+```
 
-## Disclaimer
-This tool is for educational purposes only and does not constitute 
-medical advice. Always consult a qualified radiologist.
+## 🔐 Privacy & security
+
+- Your API key lives only in a local `.env` file, which is excluded from Git via `.gitignore`.
+- Uploaded images are sent to the Anthropic API for analysis. **Do not upload real patient data** unless you have the legal basis, consent and agreements required (e.g. GDPR / HIPAA).
+
+## 🗺️ Roadmap
+
+- [ ] DICOM upload support
+- [ ] Side-by-side image viewer with highlighted regions
+- [ ] Exportable PDF report
+- [ ] Evaluation against a labelled public dataset
+- [ ] Docker setup for one-command deployment
+
+## 👤 Author
+
+**Maher Sheikhi Aboumasoudi**
+Clinical Engineer & Medical Device Consultant · Munich, Germany
+
+[Website](https://mahersheikhi.com) · [GitHub](https://github.com/mahersheikhi)
+
+## 📄 Disclaimer
+
+This software is provided for educational and research purposes only and has not been validated for clinical use. It must not be used to diagnose, treat or make decisions about any patient. Always consult a qualified radiologist or physician.

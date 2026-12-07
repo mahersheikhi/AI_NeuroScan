@@ -37,6 +37,10 @@ NeuroScan AI is a full-stack web application that sends brain MRI/CT images to t
 
 ## 🧪 Demo: example report
 
+![Animated NeuroScan workflow: load a synthetic image, analyze it offline, then review the mocked report.](docs/neuroscan-workflow.gif)
+
+*17-second workflow demo using the app’s interface. The input is synthetic and the report is mocked; no patient data or API calls.*
+
 **Fictional example.** This is a hand-written mock report for one simulated MRI slice. No scan was uploaded and no model was called. The example shows the report format, not diagnostic accuracy.
 
 | Report field | Example output |

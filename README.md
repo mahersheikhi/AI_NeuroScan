@@ -35,6 +35,22 @@ NeuroScan AI is a full-stack web application that sends brain MRI/CT images to t
 3. The image is analyzed by the Claude Vision model.
 4. The result is returned as a structured report and rendered in the UI.
 
+## 🧪 Demo: example report
+
+**Fictional example.** This is a hand-written mock report for one simulated MRI slice. No scan was uploaded and no model was called. The example shows the report format, not diagnostic accuracy.
+
+| Report field | Example output |
+| --- | --- |
+| Verdict | `UNCERTAIN` |
+| Scan type | MRI T2 (simulated) |
+| Summary | A single low-quality slice is insufficient to assess the finding. |
+| Image quality | `POOR` |
+| Suspected tumor type | Not specified |
+| Size, location and mass effect | Not assessed |
+| Review | Human review required. No diagnosis or triage decision is made. |
+
+**Try the app locally:** Follow the [Quick start](#-quick-start), open `http://localhost:5000`, and upload only a synthetic test image. This live path requires an Anthropic API key and sends the image to the API. No setup or API key is needed to read the sample above.
+
 ## 🚀 Features
 
 | | |
